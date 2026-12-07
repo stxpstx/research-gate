@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="research.gate — explore community research and studies from trusted sources.">
+  <title>research.gate | Explore Research</title>
+  <style>
+    :root{--navy:#142b4a;--blue:#2563eb;--ink:#172033;--muted:#667085;--line:#e5eaf1;--bg:#f7f9fc;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    .topbar{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .nav{max-width:1100px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:23px;font-weight:800;letter-spacing:-.7px;color:var(--navy)}.brand span{color:var(--blue)}
+    nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#475467;font-size:14px;font-weight:600}
+    .wrap{max-width:1000px;margin:auto;padding:34px 22px 70px}
+    .hero{padding:24px 0 28px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:700}
+    h1{font-size:clamp(30px,5vw,44px);line-height:1.12;color:var(--navy);margin:9px 0 12px;letter-spacing:-1.3px}
+    .intro{color:var(--muted);max-width:650px;margin:0 0 22px}
+    .searchbox{display:flex;gap:10px;max-width:700px}
+    .searchbox input{flex:1;min-width:0;padding:14px 16px;border:1px solid #d7deea;border-radius:9px;font-size:15px;background:#fff;outline:none}
+    .searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb1c}
+    .searchbox button{border:0;border-radius:9px;padding:0 20px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 15px}
+    h2{margin:0;color:var(--navy);font-size:22px;letter-spacing:-.4px}.count{color:var(--muted);font-size:13px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+    .filter{border:1px solid var(--line);background:white;color:#475467;padding:8px 13px;border-radius:30px;cursor:pointer;font-size:13px}
+    .filter.active{background:#eaf1ff;border-color:#b9ceff;color:#1d4ed8;font-weight:700}
+    .cards{display:grid;grid-template-columns:1fr;gap:14px}
+    .study{background:white;border:1px solid var(--line);border-radius:12px;padding:20px 21px;box-shadow:0 2px 8px #142b4a08}
+    .study.featured{border-left:4px solid var(--blue)}
+    .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+    .tag{font-size:11px;font-weight:700;background:#eef3fb;color:#345070;padding:4px 9px;border-radius:30px}
+    .tag.project{background:#eaf1ff;color:#1d4ed8}
+    .study h3{margin:0 0 7px;font-size:18px;line-height:1.35;color:var(--navy)}
+    .study p{margin:0 0 12px;color:#596579;font-size:14px}
+    .byline{font-size:12px;color:var(--muted);margin-bottom:12px}
+    .actions{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700}
+    .actions a{display:inline-block}.empty{display:none;background:white;border:1px dashed #cbd5e1;padding:28px;border-radius:12px;text-align:center;color:var(--muted)}
+    .about{margin-top:38px;padding:22px;background:#eef3fa;border-radius:12px}.about h2{font-size:19px;margin-bottom:7px}.about p{font-size:13px;color:#596579;margin:0}
+    footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#7b8494;font-size:12px;background:white}
+    @media(max-width:600px){.nav{align-items:flex-start;flex-direction:column;gap:8px}nav{gap:15px}.wrap{padding:25px 16px 55px}.searchbox button{padding:0 14px}.study{padding:17px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <a class="brand" href="#" aria-label="research.gate home">research<span>.</span>gate</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#studies">Studies</a><a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero">
+      <div class="eyebrow">Research made easier to explore</div>
+      <h1>Discover studies.<br>Explore ideas.</h1>
+      <p class="intro">Find research and community projects across different topics. Search by title, author, keyword, or category.</p>
+      <form class="searchbox" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search studies, topics, or authors..." aria-label="Search studies">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section id="studies">
+      <div class="section-head">
+        <h2>Explore studies</h2>
+        <span class="count" id="resultCount" aria-live="polite"></span>
+      </div>
+      <div class="filters" aria-label="Filter by category">
+        <button class="filter active" data-category="all">All studies</button>
+        <button class="filter" data-category="community">Community</button>
+        <button class="filter" data-category="health">Health</button>
+        <button class="filter" data-category="environment">Environment</button>
+      </div>
+
+      <div class="cards" id="studyList">
+        <article class="study featured" data-category="community environment" data-search="boomtown subdivision bauan batangas community cleanliness sanitation waste management health safety steven de guia">
+          <div class="meta"><span class="tag project">Community project</span><span class="tag">Environment</span></div>
+          <h3>Community Cleanliness, Sanitation, and Environmental Health in Boomtown Subdivision</h3>
+          <p>A community-focused research project about improving cleanliness, sanitation, and environmental safety in Boomtown Subdivision, Bauan, Batangas. The project identifies 35 families (approximately 105 residents) as its primary beneficiaries, with Barangay Health Workers and the local government as secondary stakeholders.</p>
+          <div class="byline">Researcher: Steven De Guia · 2025 · Project overview</div>
+          <div class="actions"><a href="#about">Project details</a></div>
+        </article>
+
+        <article class="study" data-category="health environment" data-search="household risk perception parasitic infections water sanitation hygiene wash practices health">
+          <div class="meta"><span class="tag">Health</span><span class="tag">Environment</span></div>
+          <h3>The Interplay Between Household Risk Perception of Parasitic Infections and Water, Sanitation, and Hygiene (WASH) Practices</h3>
+          <p>Research exploring how household perceptions of parasitic infection risks relate to water, sanitation, and hygiene practices.</p>
+          <div class="byline">Published research · 2024 · Source: PubMed Central</div>
+          <div class="actions"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11067986/" target="_blank" rel="noopener noreferrer">Read at PubMed Central ↗</a></div>
+        </article>
+
+        <article class="study" data-category="health environment" data-search="knowledge attitudes practices river sanitation water environment public health">
+          <div class="meta"><span class="tag">Health</span><span class="tag">Environment</span></div>
+          <h3>Knowledge, Attitudes, and Practices in River Sanitation</h3>
+          <p>A study concerning public knowledge, attitudes, and practices related to river sanitation.</p>
+          <div class="byline">Published research · Source: Journal of Environmental and Public Health</div>
+          <div class="actions"><a href="https://jepublichealth.com/index.php/jepublichealth/article/view/738" target="_blank" rel="noopener noreferrer">View publication ↗</a></div>
+        </article>
+
+        <article class="study" data-category="environment health" data-search="throwing away our health impact solid waste human health waste management world health organization who">
+          <div class="meta"><span class="tag">Environment</span><span class="tag">Public health</span></div>
+          <h3>Throwing Away Our Health: The Impact of Solid Waste on Human Health</h3>
+          <p>A World Health Organization publication examining how solid waste can affect human health.</p>
+          <div class="byline">WHO publication · 2025 · Source: World Health Organization</div>
+          <div class="actions"><a href="https://www.who.int/publications/i/item/9789240118287" target="_blank" rel="noopener noreferrer">Read at WHO ↗</a></div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">No studies found. Try another keyword or choose a different category.</div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>About research.gate</h2>
+      <p>research.gate is an independent research-discovery website. External publications remain the work of their original authors and publishers; use the source links to read the original material. The Boomtown entry is a community project overview, not a claim of completed or peer-reviewed findings.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 research.gate · Independent research discovery</footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = [...document.querySelectorAll('.study')];
+    const filters = [...document.querySelectorAll('.filter')];
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+    let activeCategory = 'all';
+
+    function updateStudies() {
+      const term = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const category = card.dataset.category.split(' ');
+        const matchesCategory = activeCategory === 'all' || category.includes(activeCategory);
+        const matchesSearch = !term || (card.innerText + ' ' + card.dataset.search).toLowerCase().includes(term);
+        const show = matchesCategory && matchesSearch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      resultCount.textContent = `${visible} ${visible === 1 ? 'study' : 'studies'} found`;
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+
+    filters.forEach(button => button.addEventListener('click', () => {
+      activeCategory = button.dataset.category;
+      filters.forEach(item => item.classList.toggle('active', item === button));
+      updateStudies();
+    }));
+
+    document.getElementById('searchForm').addEventListener('submit', event => {
+      event.preventDefault();
+      updateStudies();
+      document.getElementById('studies').scrollIntoView({behavior:'smooth'});
+    });
+    searchInput.addEventListener('input', updateStudies);
+    updateStudies();
+  </script>
+</body>
+</html>
